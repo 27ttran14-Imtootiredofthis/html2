@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@400;700&display=swap');
+
+body {
+    background-color: #f4f4f4;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #1a1a1a;
+}
+
+header {
+    background-color: #ffde59;
+    padding: 3rem 1rem;
+    text-align: center;
+    border-bottom: 6px solid #000;
+}
+
+h1 {
+    font-family: 'Bangers', cursive;
+    font-size: 4.5rem;
+    margin: 0;
+    letter-spacing: 3px;
+    text-shadow: 4px 4px 0px #fff;
+}
+
+nav {
+    background: #000;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: #ffde59;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border: 4px solid #000;
+    box-shadow: 15px 15px 0px #000;
+}
+
+hr {
+    border: 0;
+    border-top: 4px dashed #000;
+    margin: 40px 0;
+}
+
+/* --- THE GALLERY SYSTEM --- */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.gallery-item {
+    border: 3px solid #000;
+    background: #fff;
+    transition: transform 0.3s ease;
+}
+
+/* Default Image Size (Home Page) */
+.gallery-item img {
+    width: 100%;
+    height: 450px; 
+    object-fit: cover;
+    display: block;
+    cursor: zoom-in;
+    border-bottom: 3px solid #000;
+}
+
+/* --- PHOTOGRAPHY PAGE OVERRIDE --- */
+/* This only triggers if the gallery has the '.photo-page-gallery' class */
+.photo-page-gallery .gallery-item img {
+    height: 500px; /* Makes these images much taller */
+}
+
+.gallery-item p {
+    padding: 15px;
+    margin: 0;
+    font-weight: bold;
+    text-align: center;
+}
+
+.gallery-item:hover {
+    transform: rotate(-1deg) scale(1.02);
+}
+
+/* Footer & Hidden Egg */
+footer {
+    position: relative;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+#snake-egg {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    width: 14px;
+    height: 6px;
+    background-color: #d1d1d1; /* Matches footer background to stay hidden */
+    border-radius: 10px; /* Makes it look like a little pebble/snake body */
+    cursor: help;
+    transition: all 0.2s ease;
+    opacity: 0.3;
+}
+
+#snake-egg:hover {
+    opacity: 1;
+    background-color: #4caf50; /* Glows green when found */
+    width: 25px; /* "Stretches" out like a snake when hovered */
+    transform: scale(1.2);
+}
+
+/* Keep your original #egg styling for the Home Page here too */
+#egg {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    width: 8px;
+    height: 12px;
+    background-color: #e0e0e0;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    cursor: help;
+    transition: all 0.2s ease;
+    opacity: 0.4;
+}
+
+#egg:hover {
+    opacity: 1;
+    background-color: #ffde59;
+    transform: scale(2);
+}
+
+/* --- DESIGN PAGE SPECIFIC OVERRIDE --- */
+.design-page-gallery {
+    /* Shows 2 items per row on bigger screens to let the wide art shine */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+}
+
+.design-page-gallery .gallery-item img {
+    height: 300px; /* Shorter height for landscape art */
+    object-fit: cover;
+    border-bottom: 5px solid #ffde59; /* Matching the yellow header theme */
+}
+
+/* Giving the Design items a slightly different hover shake */
+.design-page-gallery .gallery-item:hover {
+    transform: rotate(1deg) translateY(-5px);
+    box-shadow: 10px 10px 0px #ffde59;
+}
+
+/* The Clown Face Easter Egg */
+#clown-egg {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: 1px solid rgba(0,0,0,0.05); /* Almost invisible */
+    border-radius: 50%;
+    cursor: help;
+    transition: all 0.3s ease;
+}
+
+/* Clown Eyes */
+.eye {
+    position: absolute;
+    top: 8px;
+    width: 4px;
+    height: 4px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+}
+.eye.left { left: 7px; }
+.eye.right { right: 7px; }
+
+/* The Clown Nose */
+.nose {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+}
+
+/* Hover State: The Clown reveals himself! */
+#clown-egg:hover {
+    background: white;
+    border: 2px solid #000;
+    transform: scale(1.2);
+}
+
+#clown-egg:hover .eye { background: black; }
+#clown-egg:hover .nose { 
+    background: red; /* Only turns red when they find him */
+    box-shadow: 0 0 5px red;
+}
+
+/* Styling for the Serious Bio */
+.bio-section {
+    text-align: left;
+    line-height: 1.6;
+    margin: 20px 0;
+    padding: 0 20px;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.bio-section strong {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Cleaning up the Contact Header */
+.contact-container h2 {
+    font-family: 'Bangers', cursive;
+    font-size: 2.5rem;
+    margin-top: 0;
+}
+
+/* Making the form a bit more professional */
+#sendBtn {
+    transition: all 0.3s ease;
+}
